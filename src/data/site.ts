@@ -9,7 +9,7 @@ export const site = {
   title: 'I make AI products easier to understand.',
   description:
     'Edi Milala creates human-led AI and SaaS product demos, UGC-style ads, and short-form videos for technology brands.',
-  siteUrl: 'https://edimilala.pages.dev',
+  siteUrl: 'https://edimilala-ugc.pages.dev',
   location: 'Based in Indonesia',
   availability: 'Available for remote collaborations worldwide',
   email: 'heloedimilala@gmail.com',
