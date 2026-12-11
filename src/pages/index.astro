@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site, upcomingIndependentSamples, nativeAcademyReels } from '../data/site';
+
+const publicUpcomingSamples = upcomingIndependentSamples.filter((project) => project.published);
+
+const sameAs = [site.linkedinUrl, site.instagramUrl].filter(Boolean);
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: site.siteUrl,
+  name: `${site.name} | ${site.role}`,
+  description: site.description,
+  mainEntity: {
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: site.role,
+    description: site.description,
+    url: site.siteUrl,
+    email: `mailto:${site.email}`,
+    homeLocation: {
+      '@type': 'Country',
+      name: 'Indonesia',
+    },
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    knowsAbout: [
+      'AI Product Demos',
+      'SaaS Product Videos',
+      'UGC-Style Advertising',
+      'Short-Form Video Storytelling',
+      'Content Strategy & Copywriting',
+    ],
+  },
+};
+---
+<BaseLayout jsonLd={homeJsonLd}>
+  <div class="site-shell" id="top">
+    <SiteHeader isHome={true} />
+
+    <main id="main-content">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> AI & SAAS PRODUCT DEMO CREATOR</p>
+          <h1>I make AI products <em>easier to understand.</em></h1>
+          <p class="hero-lede">Human-led product demos, UGC-style ads, and short-form videos that turn product features into clear, relatable stories.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#contact">Let's work together <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-footnote">
+            <span class="tiny-mark">EM.</span>
+            <span>{site.location} <b>·</b> Working worldwide</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-topline"><span>SELECTED PRODUCT SAMPLE</span><span>01 / 01</span></div>
+          <div class="hero-video-frame">
+            <a class="hero-poster-link" href="#work" aria-label="Explore the KAMI.so independent product video sample">
+              <img
+                src="/images/kami-so-poster.jpg"
+                alt="Edi presenting the opening scene of his KAMI.so product demo sample"
+                width="1080"
+                height="1920"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="poster-play"><span aria-hidden="true">▶</span> VIEW SAMPLE</span>
+            </a>
+            <div class="video-caption"><span>KAMI.so</span><span>Independent concept / spec work</span></div>
+          </div>
+          <p class="visual-note">A product story built around a familiar everyday problem.</p>
+        </div>
+      </section>
+
+      <section class="intro-strip" aria-label="Core positioning">
+        <div class="section-wrap intro-strip-inner">
+          <span>PRODUCT-LED STORYTELLING</span>
+          <span class="strip-star" aria-hidden="true">✳</span>
+          <span>CREATOR-LED VIDEO</span>
+          <span class="strip-star" aria-hidden="true">✳</span>
+          <span>MARKETING-DRIVEN THINKING</span>
+        </div>
+      </section>
+
+      <section class="work-section section-wrap" id="work">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / SELECTED WORK</p>
+            <h2>Creative concepts.<br /><em>Real products.</em></h2>
+          </div>
+          <p class="section-aside">A selection of independently created product video samples and in-house content work.</p>
+        </div>
+
+        <article class="project-feature">
+          <div class="project-media">
+            <video controls playsinline preload="none" poster="/images/kami-so-poster.jpg" aria-label="KAMI.so independent product demo sample">
+              <source src={site.kamiVideoPath} type="video/mp4" />
+              Your browser does not support embedded video.
+            </video>
+            <span class="media-index">SAMPLE 001</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>PRODUCT DEMO</span><span>INDEPENDENT SAMPLE</span></div>
+            <h3>KAMI.so</h3>
+            <p class="project-subtitle">A problem–solution product story.</p>
+            <p class="project-description">A short-form concept built around a familiar frustration: losing track of screenshots, links, and useful information. The video introduces the problem, then shows how the product fits into that story.</p>
+            <div class="project-tags"><span>Product storytelling</span><span>Creator-led demo</span><span>Short-form video</span></div>
+            <div class="disclosure-note"><span class="disclosure-icon" aria-hidden="true">i</span><p><strong>Independent concept / spec work.</strong> This video was created independently for portfolio demonstration. It was not commissioned by, produced in partnership with, or endorsed by KAMI.so.</p></div>
+            <a class="case-study-link" href="/work/kami-so/">View project breakdown <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        {publicUpcomingSamples.length > 0 && (
+          <div class="upcoming-grid">
+            {publicUpcomingSamples.map((project) => (
+              <article class="upcoming-card">
+                <p class="eyebrow">{project.status.toUpperCase()}</p>
+                <h3>{project.brand}</h3>
+                <p>{project.category}</p>
+                <span>{project.projectType}</span>
+                <p class="upcoming-disclosure">Independently created sample. Not commissioned by, affiliated with, or endorsed by {project.brand}.</p>
+              </article>
+            ))}
+          </div>
+        )}
+        <p class="work-footnote">Additional independent product video samples are in production and will be added when the final edits are ready.</p>
+      </section>
+
+      <section class="content-work-section">
+        <div class="section-wrap">
+          <div class="section-heading content-heading">
+            <div>
+              <p class="eyebrow">02 / CONTENT STRATEGY & COPYWRITING</p>
+              <h2>Good content starts<br /><em>before the camera rolls.</em></h2>
+            </div>
+            <div class="inhouse-stamp"><span>IN-HOUSE</span><strong>NATIVE<br />ACADEMY</strong></div>
+          </div>
+          <div class="content-work-grid">
+            <div class="content-work-copy">
+              <p class="content-kicker">END-TO-END CONTENT DEVELOPMENT</p>
+              <h3>Short videos.<br />Longer conversations.</h3>
+              <p>I developed and wrote social content for Native Academy from the initial concept to the final caption. The format paired 8–11 second videos with text-in-frame storytelling and longer captions that carried the explanation.</p>
+              <ul class="contribution-list">
+                <li><span>01</span> Content ideation and creative angles</li>
+                <li><span>02</span> Hooks and in-frame text</li>
+                <li><span>03</span> Long-form caption writing</li>
+                <li><span>04</span> Audience-focused storytelling</li>
+              </ul>
+              <div class="native-disclosure">In-house content work created for Native Academy. Not an external client collaboration.</div>
+              <div class="reel-links">
+                {nativeAcademyReels.map((reel) => (
+                  <a href={reel.url} target="_blank" rel="noopener noreferrer">{reel.label} <span aria-hidden="true">↗</span></a>
+                ))}
+              </div>
+              <a class="case-study-link" href="/work/native-academy/">View content case study <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="native-gallery">
+              <figure class="native-shot native-shot-tall">
+                <img
+                  src="/images/native-academy-vibe-coding.jpg"
+                  alt="Native Academy short-form video about a beginner vibe-coding stack"
+                  width="702"
+                  height="1296"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="shot-caption">TECH & AI EDUCATION</figcaption>
+              </figure>
+              <figure class="native-shot">
+                <img
+                  src="/images/native-academy-interview.jpg"
+                  alt="Native Academy short-form career advice video about answering an interview question"
+                  width="720"
+                  height="1296"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="shot-caption">CAREER EDUCATION</figcaption>
+              </figure>
+              <div class="native-note"><span>8–11 SEC</span><span>TEXT-IN-FRAME</span><span>LONG-FORM CAPTION</span></div>
+            </div>
+          </div>
+          <div class="performance-note"><span class="performance-symbol" aria-hidden="true">↗</span><p>Some selected Native Academy posts reached hundreds of views and generated audience comments. Post-level insights can be shared when needed.</p></div>
+        </div>
+      </section>
+
+      <section class="services-section section-wrap" id="services">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / WHAT I CREATE</p>
+            <h2>Video content<br /><em>with a clear purpose.</em></h2>
+          </div>
+          <p class="section-aside">From the first creative angle to the final edit, each format starts with what the audience needs to understand.</p>
+        </div>
+        <div class="service-list">
+          <article class="service-row"><span class="service-number">01</span><h3>AI & SaaS Product Demos</h3><p>Show how a product works through practical demonstrations and relatable use cases.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+          <article class="service-row"><span class="service-number">02</span><h3>UGC-Style Ads</h3><p>Creator-led advertising concepts built around audience problems, product value, and natural storytelling.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+          <article class="service-row"><span class="service-number">03</span><h3>Software Walkthroughs</h3><p>Make product features and workflows easier to follow through screen recordings and visual explanations.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+          <article class="service-row"><span class="service-number">04</span><h3>Short-form Content & Copywriting</h3><p>Develop hooks, creative concepts, in-frame messaging, and captions for social media.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+        </div>
+      </section>
+
+      <section class="why-section">
+        <div class="section-wrap why-layout">
+          <div class="why-title">
+            <p class="eyebrow">04 / WHY WORK WITH ME</p>
+            <h2>A creator<br />with a <em>marketer's</em><br />perspective.</h2>
+          </div>
+          <div class="why-content">
+            <p class="why-lede">I don't approach video creation as an editing task alone. I think about the product, the audience, and the message before deciding what the video should communicate.</p>
+            <div class="why-points">
+              <article><span>01</span><div><h3>Product understanding</h3><p>I take time to understand what a product does and which features matter to its intended users.</p></div></article>
+              <article><span>02</span><div><h3>Marketing perspective</h3><p>I connect product capabilities with real audience problems, motivations, and questions.</p></div></article>
+              <article><span>03</span><div><h3>End-to-end content thinking</h3><p>From the original idea to the final caption, I consider how every element contributes to the message.</p></div></article>
+              <article><span>04</span><div><h3>Human-led storytelling</h3><p>I turn product information into approachable stories without relying on generic sales language.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">05 / HOW I WORK</p><h2>From product understanding<br /><em>to final video.</em></h2></div>
+          <p class="section-aside">A straightforward process that keeps the work clear, collaborative, and grounded in the brief.</p>
+        </div>
+        <div class="process-grid">
+          <article><span>01</span><h3>Understand</h3><p>Discuss your product, audience, campaign objectives, and deliverables.</p></article>
+          <article><span>02</span><h3>Develop</h3><p>Create the creative direction, video concept, hook, and script.</p></article>
+          <article><span>03</span><h3>Produce</h3><p>Create the video using creator-led storytelling, product demonstrations, screen recordings, and editing.</p></article>
+          <article><span>04</span><h3>Deliver</h3><p>Deliver the agreed assets, revisions, and usage rights according to the project scope.</p></article>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="section-wrap about-layout">
+          <div><p class="eyebrow">06 / A LITTLE ABOUT ME</p><h2>Hi, I'm<br /><em>Edi Milala.</em></h2></div>
+          <div class="about-copy">
+            <p class="about-lede">I'm a digital marketing professional and content creator interested in AI, SaaS products, and practical digital workflows.</p>
+            <p>My background in marketing influences how I approach content creation. I enjoy understanding how products work, identifying the problems they solve, and translating their value into stories people can easily understand.</p>
+            <p>For me, good content should do more than look good. It should help people understand why a product matters.</p>
+            <p class="about-location">Based in Indonesia. Open to working with teams and brands worldwide.</p>
+            <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section section-wrap" id="contact">
+        <p class="eyebrow">07 / CONTACT</p>
+        <div class="contact-layout">
+          <div><h2>Have a product<br />worth <em>showing?</em></h2><p>Launching an AI tool, growing a SaaS product, or looking for creative support for your next campaign? Let's talk.</p></div>
+          <div class="contact-card">
+            <span class="contact-card-label">START A CONVERSATION</span>
+            {site.email && (
+              <div class="contact-email-wrap">
+                <a class="contact-main-link" href={`mailto:${site.email}`}>Email me <span aria-hidden="true">↗</span></a>
+                <p class="contact-email-address">{site.email}</p>
+              </div>
+            )}
+            <div class="contact-socials">
+              {site.linkedinUrl && (
+                <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              )}
+              {site.instagramUrl && (
+                <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+              )}
+            </div>
+            <p class="contact-location">{site.location} · Working worldwide</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter isHome={true} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout title="Page Not Found | Edi Milala" description="The page you are looking for could not be found." noindex={true}>
+  <div class="site-shell" id="top">
+    <SiteHeader isHome={false} />
+    <main id="main-content" class="not-found section-wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> ERROR 404</p>
+      <h1>This page isn't <em>here anymore.</em></h1>
+      <p class="not-found-copy">The link might be outdated or mistyped. You can head back to the portfolio homepage or jump straight to selected work.</p>
+      <div class="hero-actions">
+        <a class="button button-dark" href="/">Back to homepage <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/#work">View selected work <span aria-hidden="true">↘</span></a>
+      </div>
+    </main>
+    <SiteFooter isHome={false} />
+  </div>
+</BaseLayout>

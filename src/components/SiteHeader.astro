@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+const prefix = isHome ? '' : '/';
+---
+<header class="site-header">
+  <a class="wordmark" href={`${prefix}#top`} aria-label="Edi Milala home">EDI<span>.</span></a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href={`${prefix}#work`}>Work</a>
+    <a href={`${prefix}#services`}>What I create</a>
+    <a href={`${prefix}#about`}>About</a>
+    <a href={`${prefix}#contact`}>Contact</a>
+  </nav>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href={`${prefix}#work`}>Work</a>
+    <a href={`${prefix}#services`}>What I create</a>
+    <a href={`${prefix}#about`}>About</a>
+    <a href={`${prefix}#contact`}>Contact</a>
+  </nav>
+  <div class="header-actions">
+    {site.instagramUrl ? (
+      <a class="social-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+    ) : site.linkedinUrl ? (
+      <a class="social-link" href={site.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+    ) : null}
+    <a class="header-cta" href={`${prefix}#contact`}>Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
